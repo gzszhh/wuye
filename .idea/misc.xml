@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-admin/pom.xml" />
+        <option value="$PROJECT_DIR$/owner/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-owner/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-room/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-fee/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-api/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-common/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/admin-service/pom.xml" />
+        <option value="$PROJECT_DIR$/owner-service/pom.xml" />
+        <option value="$PROJECT_DIR$/room-service/pom.xml" />
+        <option value="$PROJECT_DIR$/fee-service/pom.xml" />
+        <option value="$PROJECT_DIR$/enter-service/pom.xml" />
+        <option value="$PROJECT_DIR$/common-service/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-sgare/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-share/pom.xml" />
+        <option value="$PROJECT_DIR$/car-service/pom.xml" />
+        <option value="$PROJECT_DIR$/user-service/pom.xml" />
+        <option value="$PROJECT_DIR$/userxcx/pom.xml" />
+        <option value="$PROJECT_DIR$/userxcx-service/pom.xml" />
+        <option value="$PROJECT_DIR$/user-center-service/pom.xml" />
+        <option value="$PROJECT_DIR$/asset-management-service/pom.xml" />
+        <option value="$PROJECT_DIR$/ai-intelligent-service/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/admin-service/pom.xml" />
+        <option value="$PROJECT_DIR$/car-service/pom.xml" />
+        <option value="$PROJECT_DIR$/common-service/pom.xml" />
+        <option value="$PROJECT_DIR$/enter-service/pom.xml" />
+        <option value="$PROJECT_DIR$/owner-service/pom.xml" />
+        <option value="$PROJECT_DIR$/owner/pom.xml" />
+        <option value="$PROJECT_DIR$/room-service/pom.xml" />
+        <option value="$PROJECT_DIR$/userxcx-service/pom.xml" />
+        <option value="$PROJECT_DIR$/userxcx/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-admin/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-fee/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-owner/pom.xml" />
+        <option value="$PROJECT_DIR$/wy-room/pom.xml" />
+      </set>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" project-jdk-name="17" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

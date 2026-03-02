@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuye.assetmanagement.mapper.RoomMapper">
+
+    <!--定义返回类型resultMap-->
+    <resultMap id="paging" type="com.wuye.assetmanagement.domain.Room">
+        <id column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="own_unit" jdbcType="VARCHAR" property="ownUnit"/>
+        <result column="own_floor" jdbcType="VARCHAR" property="ownFloor"/>
+        <result column="own_door" jdbcType="VARCHAR" property="ownDoor"/>
+        <result column="room_type" jdbcType="VARCHAR" property="roomType"/>
+        <result column="room_state" jdbcType="VARCHAR" property="roomState"/>
+        <result column="rppm_area" jdbcType="VARCHAR" property="roomArea"/>
+    </resultMap>
+
+    <!--动态msql-->
+    <select id="paging" resultType="com.wuye.assetmanagement.domain.Room">
+        select * from room
+        <where>
+            <if test="id!=null">
+                 id=#{id}
+            </if>
+
+        </where>
+    </select>
+
+
+    <insert id="batchInsert">
+        insert into room(
+        id,own_unit,own_floor,own_door,room_type,
+        room_state,room_area
+        )
+        values
+        <foreach collection="RoomList" item="item" separator=",">
+            (
+            #{item.id},#{item.ownUnit},#{item.ownFloor},#{item.ownDoor},
+            #{item.roomType},#{item.roomState},#{item.roomArea}
+            )
+        </foreach>
+    </insert>
+
+</mapper>

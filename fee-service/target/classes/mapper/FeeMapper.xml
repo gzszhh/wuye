@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuye.fee.mapper.FeeMapper">
+
+    <!--定义返回类型resultMap-->
+    <resultMap id="nopaypaging" type="com.wuye.fee.domian.PropertyFee">
+        <id column="mainid" jdbcType="INTEGER" property="mainid"/>
+        <result column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="grosscost" jdbcType="INTEGER" property="grosscost"/>
+        <result column="paystate" jdbcType="VARCHAR" property="paystate"/>
+        <result column="ctime" jdbcType="VARCHAR" property="ctime"/>
+        <result column="etime" jdbcType="VARCHAR" property="etime"/>
+        <result column="managementcost" jdbcType="INTEGER" property="managementcost"/>
+        <result column="watercost" jdbcType="INTEGER" property="watercost"/>
+        <result column="electriccost" jdbcType="INTEGER" property="electriccost"/>
+    </resultMap>
+
+    <!--动态msql-->
+    <select id="paypaging" resultType="com.wuye.fee.domian.PropertyFee">
+        select * from propertyfee
+        <where>
+                paystate = '支付'
+            <if test="id!=null">
+                AND id=#{id}
+            </if>
+        </where>
+    </select>
+
+
+    <select id="nopaypaging" resultType="com.wuye.fee.domian.PropertyFee">
+        select * from propertyfee
+        <where>
+            paystate = '未支付'
+            <if test="id!=null">
+                AND id=#{id}
+            </if>
+        </where>
+    </select>
+
+
+    <select id="getPayMentStatistics" resultType="com.wuye.fee.domian.PaymentReportVO">
+        SELECT
+        YEAR(etime) AS year,
+        DATE_FORMAT(etime, '%Y-%m') AS month,
+        SUM(grosscost) AS totalAmount
+        FROM propertyfee
+        <where>
+            <!-- 优化：Integer类型仅判断!= null -->
+            <if test="year != null">
+                YEAR(etime) = #{year}
+            </if>
+            AND etime IS NOT NULL
+        </where>
+        GROUP BY YEAR(etime), DATE_FORMAT(etime, '%Y-%m')
+        ORDER BY month ASC
+    </select>
+
+
+
+</mapper>

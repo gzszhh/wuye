@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuye.user.mapper.SysUserRoleMapper">
+
+    <!-- 根据用户ID查询权限编码列表（关联4张表） -->
+    <select id="selectPermCodesByUserId" resultType="java.lang.String">
+        SELECT p.perm_name
+        FROM user_role ur
+        LEFT JOIN role r ON ur.role_id = r.role_id
+        LEFT JOIN role_permission rp ON r.role_id = rp.role_id
+        LEFT JOIN permission p ON rp.perm_id = p.perm_id
+        WHERE ur.user_id = #{userId} <!-- 去掉r.status的条件 -->
+    </select>
+
+    <select id="selectRoleNamesByUserId" parameterType="java.lang.Integer" resultType="java.lang.String">
+        SELECT r.role_name
+        FROM user_role ur
+                 INNER JOIN role r ON ur.role_id = r.role_id
+        WHERE ur.user_id = #{userId}
+    </select>
+
+    <!-- 根据用户ID删除所有角色关联 -->
+    <delete id="deleteUserRoleByUserId">
+        DELETE FROM user_role WHERE user_id = #{userId}
+    </delete>
+
+    <!-- 新增用户-角色关联/添加员工默认普通管理员 -->
+    <insert id="insertUserRole">
+        INSERT INTO user_role (user_id, role_id)
+        VALUES (#{userId}, #{roleId})
+    </insert>
+
+
+    <!-- 根据用户ID查询角色ID列表 -->
+    <select id="selectRoleIdsByUserId" resultType="java.lang.Integer">
+        SELECT role_id
+        FROM user_role
+        WHERE user_id = #{userId}
+    </select>
+
+
+</mapper>

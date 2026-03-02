@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding" defaultCharsetForPropertiesFiles="UTF-8">
+    <file url="file://$PROJECT_DIR$/admin-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/ai-intelligent-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/asset-management-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/car-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/common-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enter-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fee-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/owner-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/owner/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/room-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/user-center-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/user-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/userxcx-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/userxcx-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/userxcx/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-api/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-api/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-fee/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-owner/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-room/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/wy-shares/src/main/java" charset="UTF-8" />
+  </component>
+</project>

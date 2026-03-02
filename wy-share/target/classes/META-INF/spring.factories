@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.wuye.share.config.MyBatisConfig,\
+  com.wuye.share.config.MvcConfig,\
+  com.wuye.share.config.MqConfig,\
+  com.wuye.share.config.JsonConfig

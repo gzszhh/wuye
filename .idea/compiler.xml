@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="wy-api" />
+        <module name="springboot3" />
+        <module name="springboot4" />
+        <module name="user-service" />
+        <module name="springboot2" />
+        <module name="wy-gateway" />
+        <module name="ai-intelligent-service" />
+        <module name="user-center-service" />
+        <module name="wy-share" />
+        <module name="asset-management-service" />
+        <module name="fee-service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="admin-service" target="17" />
+      <module name="car-service" target="17" />
+      <module name="common-service" target="17" />
+      <module name="enter-service" target="17" />
+      <module name="owner-service" target="17" />
+      <module name="room-service" target="17" />
+      <module name="userxcx" target="17" />
+      <module name="userxcx-service" target="17" />
+      <module name="wy-admin" target="17" />
+      <module name="wy-fee" target="17" />
+      <module name="wy-owner" target="17" />
+      <module name="wy-room" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="admin-service" options="-parameters" />
+      <module name="ai-intelligent-service" options="-parameters" />
+      <module name="asset-management-service" options="-parameters" />
+      <module name="car-service" options="-parameters" />
+      <module name="common-service" options="-parameters" />
+      <module name="enter-service" options="-parameters" />
+      <module name="fee-service" options="-parameters" />
+      <module name="owner-service" options="-parameters" />
+      <module name="room-service" options="-parameters" />
+      <module name="springboot2" options="-parameters" />
+      <module name="springboot3" options="-parameters" />
+      <module name="springboot4" options="-parameters" />
+      <module name="springboot5" options="" />
+      <module name="user-center-service" options="-parameters" />
+      <module name="user-service" options="-parameters" />
+      <module name="userxcx" options="-parameters" />
+      <module name="userxcx-service" options="-parameters" />
+      <module name="wy-admin" options="-parameters" />
+      <module name="wy-api" options="-parameters" />
+      <module name="wy-fee" options="-parameters" />
+      <module name="wy-gateway" options="-parameters" />
+      <module name="wy-owner" options="-parameters" />
+      <module name="wy-room" options="-parameters" />
+      <module name="wy-share" options="-parameters" />
+    </option>
+  </component>
+</project>

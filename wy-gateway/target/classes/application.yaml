@@ -1,0 +1,48 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      server-addr: 192.168.40.22:8848
+    gateway:
+      routes:
+        - id: user-center-service
+          uri: lb://user-center-service
+          predicates:
+            - Path=/admin/**,/owner/**,/common/**,/userxcx/**
+        - id: fee-service
+          uri: lb://fee-service
+          predicates:
+            - Path=/fee/**,/report/**
+        - id: asset-management-service
+          uri: lb://asset-management-service
+          predicates:
+            - Path=/room/**,/car/**
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/user/**,/user-role/**
+        - id: ai-intelligent-service
+          uri: lb://ai-intelligent-service
+          predicates:
+            - Path=/ai/**
+wy:
+  jwt:
+    location: classpath:hmall.jks
+    alias: hmall
+    password: hmall123
+    tokenTTL: 30m
+  auth:
+    excludePaths:
+      - /common/**
+      - /report/payment
+      - /admin/findByAdminNum
+      - /user-role/selectPermCodesByUserId
+      - /user-role/query/{userId}
+      - /user-role/getRoleName
+      - /admin/findByUserId
+      - /user-role/insertUserRole
+      - /user-role/selectRoleNamesByUserId
+      - /userxcx/**
