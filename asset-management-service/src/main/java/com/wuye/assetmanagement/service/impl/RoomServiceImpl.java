@@ -64,7 +64,8 @@ public class RoomServiceImpl implements RoomService {
         ExcelListener<RoomExcelVo> excelListener = new ExcelListener(roomMapper);
         try{
             EasyExcel.read(file.getInputStream(), RoomExcelVo.class, excelListener)
-                    .sheet().doRead();
+                    .sheet()
+                    .doRead();
             log.info("房屋数据导入完成"); // 新增日志
         } catch (IOException e) {
             log.error("导入房屋数据失败", e); // 新增日志

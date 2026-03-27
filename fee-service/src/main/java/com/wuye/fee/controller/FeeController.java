@@ -8,6 +8,7 @@ import com.wuye.fee.domian.PropertyFee;
 import com.wuye.fee.domian.Result;
 import com.wuye.fee.utils.CacheClient;
 import com.wuye.fee.utils.ThreadLocalUtil;
+import com.wuye.share.utils.UserContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -76,34 +77,42 @@ public class FeeController {
     public Result<List<PropertyFee>> showPropertyFee(@RequestHeader(value = "user-info",required = false) String userInfo){
 
 //        System.out.println("userInfo"+userInfo);
-////        Map<String,Object> map = ThreadLocalUtil.get();
-////        String id = (String) map.get("id");
-////        Long userId = UserContext.getUser();
-////
-////        // 2.判断是否已经存在
-////        if(checkItemExists(cartFormDTO.getItemId(), userId)){
-////
-////        }
+//        Map<String,Object> map = ThreadLocalUtil.get();
+//        String id = (String) map.get("id");
+//        Long userId = UserContext.getUser();
+
+        // 2.判断是否已经存在
+//        if(checkItemExists(cartFormDTO.getItemId(), userId)){
 //
+//        }
+
 //        System.out.println(userInfo);
+//        userInfo = "100602";
 //
 //        List<PropertyFee> propertyFee = feeService.showPropert(userInfo);
+//        System.out.println(propertyFee);
 //        return Result.success(propertyFee);
 
 
-        Map<String,Object> map = ThreadLocalUtil.get();
-        String id = (String) map.get("id");
-        System.out.println(id);
+//        Map<String,Object> map = ThreadLocalUtil.get();
+//        String id = (String) map.get("id");
+//        System.out.println(id);
+
+//        String id = String.valueOf(UserContext.getUser());
+
+//        List<PropertyFee> propertyFee = cacheClient.queryListWithPassThrough(CACHE_FEE_KEY, id, PropertyFee.class, userId -> feeService.showPropert(id), CACHE_FEE_TTL, TimeUnit.MINUTES);
 
 
-        List<PropertyFee> propertyFee = cacheClient.queryListWithPassThrough(CACHE_FEE_KEY, id, PropertyFee.class, userId -> feeService.showPropert(id), CACHE_FEE_TTL, TimeUnit.MINUTES);
+
+        userInfo = "100602";
+
+        String finalUserInfo = userInfo;
+        List<PropertyFee> propertyFee = cacheClient.queryListWithPassThrough(CACHE_FEE_KEY, userInfo, PropertyFee.class, userId -> feeService.showPropert(finalUserInfo), CACHE_FEE_TTL, TimeUnit.MINUTES);
 
         //5.不存在，返回错误
         if( propertyFee == null){
             return Result.error("费用不存在");
         }
-
-        //返回
         return Result.success(propertyFee);
 
     }

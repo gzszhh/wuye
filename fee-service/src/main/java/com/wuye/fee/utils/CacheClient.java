@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -69,12 +70,14 @@ public class CacheClient {
 
         // 6. 数据库也不存在，写入空值缓存
         if (list == null || list.isEmpty()) {
-            stringRedisTemplate.opsForValue().set(key, "", CACHE_NULL_TTL, TimeUnit.MINUTES);
+            long nullFinalTTL = getRandomTTL(CACHE_NULL_TTL, TimeUnit.MINUTES, 5);
+            stringRedisTemplate.opsForValue().set(key, "", nullFinalTTL, TimeUnit.MINUTES);
             return Collections.emptyList();
         }
 
         // 7. 数据库存在，写入Redis缓存（序列化为JSON字符串）
-        stringRedisTemplate.opsForValue().set(key, JSONUtil.toJsonStr(list), time, unit);
+        long finalTTL = getRandomTTL(time, unit, 30);
+        stringRedisTemplate.opsForValue().set(key, JSONUtil.toJsonStr(list), finalTTL, TimeUnit.SECONDS);
 
         // 8. 返回结果
         return list;
@@ -98,7 +101,7 @@ public class CacheClient {
         LocalDateTime expireTime = redisData.getExpireTime();
         //5.判断是否过期
         if(expireTime.isAfter(LocalDateTime.now())){
-            //5.1.未过期，直接返回店铺信息
+            //5.1.未过期，直接返回信息
             return r;
         }
         //5.2.已过期，需要缓存重建
@@ -138,5 +141,22 @@ public class CacheClient {
     }
 
 
+    /**
+     * 生成带随机偏移的TTL，避免缓存雪崩
+     * @param baseTTL 基础TTL
+     * @param unit 时间单位
+     * @param randomRangeMinutes 随机波动范围（分钟）
+     * @return 最终TTL（转成秒）
+     */
+    private long getRandomTTL(long baseTTL, TimeUnit unit, int randomRangeMinutes) {
+        // 先把基础TTL转成秒
+        long baseTTLSeconds = unit.toSeconds(baseTTL);
+        // 生成 -randomRangeMinutes ~ +randomRangeMinutes 秒的随机偏移
+        Random random = new Random();
+        long randomOffset = random.nextInt(randomRangeMinutes * 2 + 1) - randomRangeMinutes;
+        randomOffset *= 60; // 转成秒
+        // 最终TTL，确保最小为60秒，避免瞬时过期
+        return Math.max(baseTTLSeconds + randomOffset, 60);
+    }
 
 }

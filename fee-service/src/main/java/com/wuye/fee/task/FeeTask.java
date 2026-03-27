@@ -35,7 +35,7 @@ public class FeeTask implements RabbitTemplate.ConfirmCallback {
     }
 
 
-    @Scheduled(cron = "* * * 1 * ?")
+    @Scheduled(cron = "* * 1 * * ?")
     public void generateMonthlyPropertyFee(){
         // 加日志，看控制台是否每20秒打印一次
         log.info("定时任务开始执行，当前时间：{}", System.currentTimeMillis());
@@ -45,10 +45,14 @@ public class FeeTask implements RabbitTemplate.ConfirmCallback {
         msg.setYear(now.getYear());
         msg.setMonth(now.getMonthValue());
 
-        CorrelationData correlationData = new CorrelationData(UUID.randomUUID().toString());
+        // 1. 生成唯一消息ID
+        String confirmId = UUID.randomUUID().toString();
+        CorrelationData correlationData = new CorrelationData(confirmId);
 
-        //2.发送到direct交换机
-        rabbitTemplate.convertAndSend("fee.bill.direct", "fee.bill.generate", msg, correlationData);
+        //2.发送到direct交换机,把msgId放入消息头（核心！消费者才能拿到）
+        rabbitTemplate.convertAndSend("fee.bill.direct", "fee.bill.generate",
+                msg,
+                correlationData);
 
         System.out.println("已发送[" + msg.getYear() + "年" + msg.getMonth() + "月]账单生成消息");
 
