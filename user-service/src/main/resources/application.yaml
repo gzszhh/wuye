@@ -1,0 +1,55 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://${wy.db.host}:3306/db_wuye?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: ${wy.db.pw}
+#    url: jdbc:mysql://127.0.0.1:3306/db_wuye?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    username: root
+#    password: 123456   # 这里改成你的 MySQL 真实密码
+  cloud:
+    nacos:
+      server-addr: 192.168.40.22:8848  # local环境也配置Nacos地址
+#      server-addr: 127.0.0.1:8848
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+knife4j:
+  enable: true
+  openapi:
+    title: 用户权限接口文档
+    description: "用户权限接口文档"
+    email: zhanghuyi@itcast.cn
+    concat: 虎哥
+    url: https://www.itcast.cn
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.wuye.user.controller
+wy:
+  jwt:
+    location: classpath:hmall.jks # 和网关用同一个JKS文件（放到admin-service的resources目录）
+    alias: hmall                  # 和网关的alias一致
+    password: hmall123            # 和网关的密码一致
+    tokenTTL: 30m
+#spring:
+#  rabbitmq:
+#    host: 192.168.40.22  # 改为RabbitMQ所在服务器IP（不是localhost）
+#    port: 5672           # 不变（日志确认端口正常）
+#    username: hmall    # 服务器RabbitMQ的默认用户
+#    password: 123    # 按之前步骤重置的密码（必须一致）
+#    virtual-host: /hmall      # 不变

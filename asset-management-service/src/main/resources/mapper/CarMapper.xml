@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuye.assetmanagement.mapper.CarMapper">
+
+
+    <!--动态msql-->
+    <select id="pagingVehicle" resultType="com.wuye.assetmanagement.domain.Vehicle">
+        select * from vehicle
+        <where>
+            <if test="plateNumber!=null">
+                plate_number=#{plateNumber}
+            </if>
+
+        </where>
+    </select>
+
+
+    <select id="pagingParking" resultType="com.wuye.assetmanagement.domain.Parking">
+        select * from parking
+        <where>
+            <if test="parkingSpace!=null">
+                parking_space=#{parkingSpace}
+            </if>
+
+        </where>
+    </select>
+
+
+</mapper>

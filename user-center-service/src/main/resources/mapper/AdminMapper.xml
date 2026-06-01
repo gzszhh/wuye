@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuye.usercenter.mapper.AdminMapper">
+
+    <!--定义返回类型resultMap-->
+    <resultMap id="paging" type="com.wuye.usercenter.domain.Admin">
+        <id column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="username" jdbcType="VARCHAR" property="username"/>
+        <result column="adm_name" jdbcType="VARCHAR" property="admName"/>
+        <result column="pwd" jdbcType="VARCHAR" property="pwd"/>
+        <result column="adm_sex" jdbcType="VARCHAR" property="admSex"/>
+        <result column="adm_age" jdbcType="INTEGER" property="admAge"/>
+        <result column="adm_phone" jdbcType="VARCHAR" property="admPhone"/>
+        <result column="adm_memo" jdbcType="VARCHAR" property="admMemo"/>
+        <result column="avatar" jdbcType="VARCHAR" property="avatar"/>
+        <result column="role_name" jdbcType="VARCHAR" property="roleName"/>
+    </resultMap>
+
+
+    <!--动态msql-->
+    <select id="paging" resultType="com.wuye.usercenter.domain.Admin">
+        select a.*, r.role_name
+        from user_role ur
+        inner join role r on ur.role_id = r.role_id
+        inner join admin a on ur.user_id = a.user_id
+        <where>
+            <if test="username != null and username != ''">
+                and a.username like concat('%',#{username},'%')
+            </if>
+        </where>
+    </select>
+
+
+    <!-- AdminMapper.xml 中的insert语句 -->
+    <insert id="addEmployee" parameterType="com.wuye.usercenter.domain.Admin"
+            useGeneratedKeys="true"
+            keyProperty="userId"
+            keyColumn="user_id">
+        insert into admin(username,adm_name,adm_sex,adm_age,adm_phone)
+        values (#{username},#{admName},#{admSex},#{admAge},#{admPhone})
+    </insert>
+
+
+
+
+    <select id="findByAdminNum" resultType="com.wuye.usercenter.domain.Admin">
+        select a.*,r.*
+        from user_role ur
+        inner join role r on ur.role_id = r.role_id
+        inner join admin a on ur.user_id = a.user_id
+        <where>
+            <if test="username != null and username != ''">
+                and a.username like concat('%',#{username},'%')
+            </if>
+        </where>
+    </select>
+
+
+
+
+
+</mapper>

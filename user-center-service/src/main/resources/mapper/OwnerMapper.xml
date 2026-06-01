@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuye.usercenter.mapper.OwnerMapper">
+
+    <!--定义返回类型resultMap-->
+    <resultMap id="paging" type="com.wuye.usercenter.domain.Owner">
+        <id column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="pwd" jdbcType="VARCHAR" property="pwd"/>
+        <result column="roles" jdbcType="VARCHAR" property="roles"/>
+        <result column="own_name" jdbcType="VARCHAR" property="ownName"/>
+        <result column="own_sex" jdbcType="VARCHAR" property="ownSex"/>
+        <result column="own_age" jdbcType="INTEGER" property="ownAge"/>
+        <result column="phone" jdbcType="VARCHAR" property="phone"/>
+        <result column="own_checkintime" jdbcType="VARCHAR" property="ownCheckintime"/>
+    </resultMap>
+
+    <!--动态msql-->
+    <select id="paging" resultType="com.wuye.usercenter.domain.Owner">
+        select * from owner
+        <where>
+            <if test="id!=null">
+                 id=#{id}
+            </if>
+
+        </where>
+    </select>
+</mapper>

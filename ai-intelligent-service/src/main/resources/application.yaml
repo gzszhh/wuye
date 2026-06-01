@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: ai-intelligent-service
+  cloud:
+    nacos:
+      server-addr: 192.168.40.22:8848
+#      server-addr: 127.0.0.1:8848
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/db_wuye?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+server:
+  port: 8085
+deepseek:
+  api-key: sk-8e296a754db6493ebd7f367d67280e09  # 替换为实际密钥
+  model: deepseek-chat      # DeepSeek 对话模型名称
+  base-url: https://api.deepseek.com/v1
+  temperature: 0.3               # 回答灵活性
+  max-messages: 1000                # 会话记忆最大轮数
+  timeout: 30
+
+
+
